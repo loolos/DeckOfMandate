@@ -16,6 +16,7 @@ import { CampaignSwitcher } from "../components/CampaignSwitcher";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { LevelTutorialOverlay } from "../components/LevelTutorialOverlay";
 import { ResourceBar } from "../components/ResourceBar";
+import { OfflineDownload } from "../components/OfflineDownload";
 import { RunCodePanel } from "../components/RunCodePanel";
 import { StatusBar } from "../components/StatusBar";
 import { getCardTemplate } from "../data/cards";
@@ -751,6 +752,7 @@ export function Game() {
             <p className={styles.startMenuMuted}>{t("menu.seedHint")}</p>
           )}
           <RunCodePanel variant="startMenu" code="" onLoad={loadFromCode} />
+          <OfflineDownload labelClassName={styles.startMenuLabel} buttonClassName={styles.btn} mutedClassName={styles.startMenuMuted} />
           </details>
         </div>
         </div>
