@@ -94,3 +94,12 @@ export function useI18n(): I18nContextValue {
 }
 
 export type { MessageKey };
+
+/** Pins the subtree to one locale (e.g. the Chinese-only 甄嬛传 campaign), whatever the player chose elsewhere. */
+export function ForceLocale({ locale, children }: { locale: LocaleId; children: ReactNode }) {
+  const value = useMemo<I18nContextValue>(() => {
+    const bundle = bundles[locale];
+    return { locale, setLocale: () => {}, t: (key, vars) => formatMessage(bundle[key], vars) };
+  }, [locale]);
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}

@@ -1,3 +1,4 @@
+import { ForceLocale } from "../../locales";
 import type { CampaignEntry } from "../campaignEntries";
 import { CAMPAIGN_TITLE } from "./data/content";
 import { ZhenhuanRoot } from "./ui/ZhenhuanRoot";
@@ -7,5 +8,9 @@ export const campaignEntry: CampaignEntry = {
   id: "zhenhuan",
   order: 0,
   label: () => CAMPAIGN_TITLE,
-  Root: ZhenhuanRoot,
+  Root: () => (
+    <ForceLocale locale="zh">
+      <ZhenhuanRoot />
+    </ForceLocale>
+  ),
 };

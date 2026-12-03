@@ -1365,6 +1365,9 @@
 
 .startMenuScreen .modal {
   width: min(520px, 100%);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 .levelIntroScreen {
