@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LevelTutorialOverlay } from "../../../components/LevelTutorialOverlay";
 import { CampaignSwitcher } from "../../../components/CampaignSwitcher";
+import { OfflineDownload } from "../../../components/OfflineDownload";
 import { RunCodePanel } from "../../../components/RunCodePanel";
 import { CAMPAIGN_TITLE, CHAPTER } from "../data/content";
 import { STAGE2 } from "../data/stage2Content";
@@ -310,6 +311,7 @@ export function ZhenhuanRoot() {
             />
             {seedInvalid ? <p className={styles.menuError}>种子必须是整数。</p> : null}
             <RunCodePanel variant="startMenu" code="" onLoad={loadCode} />
+            <OfflineDownload labelClassName={styles.menuLabel} buttonClassName={styles.btn} mutedClassName={styles.menuHint} />
           </details>
         </div>
         ) : null}
