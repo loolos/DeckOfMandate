@@ -1082,7 +1082,7 @@ export function Stage2Game({ state, dispatch, runCode, showRules, onShowRules, o
       ) : null}
       {notice === "guiren" || notice === "pin" ? (
         <Notice title={`🏮 晋为${RANKS[notice].name}`} onClose={() => setNotice(null)}>
-          <p>晋为<strong>{RANKS[notice].name}</strong>！位分越高，华妃的眼睛就盯得越紧。</p>
+          <p>恭喜小主晋为{RANKS[notice].name}！只是位分越高，华妃的眼睛就盯得越紧。</p>
           {notice === "guiren" ? (
             <StoryFold label="回顾剧情">
               <p>{GUIREN_PROMOTION_STORY}</p>
