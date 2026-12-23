@@ -241,7 +241,7 @@ export function ZhenhuanRoot() {
           <h1 id="zh-menu-title" className={styles.menuTitle}>
             {CAMPAIGN_TITLE}
           </h1>
-          <CompactModeToggle hint="手机建议开" />
+          <CompactModeToggle hint="建议手机游玩时开启" />
           <MusicCheckbox />
           <label className={styles.compactToggle}>
             <input
@@ -253,6 +253,7 @@ export function ZhenhuanRoot() {
               }}
             />
             <span>进入关卡时显示界面教程</span>
+            <span className={styles.menuHint}>（简单介绍各区域的用途；第一次玩默认开启）</span>
           </label>
           <button
             type="button"

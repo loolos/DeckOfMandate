@@ -717,7 +717,10 @@ function PromotionModal({ state, onClose }: { state: ZhState; onClose: () => voi
         </p>
         <StoryFold label="回顾剧情">
           <p>{PROMOTION_STORY}</p>
-          <p>位分越高，盯着你的人就越多，后面还有更大的风浪。</p>
+          <p>恭喜小主晋为{rank.name}！只是位分越高，盯着你的人就越多，后面还有更大的风浪。</p>
+          <p>
+            接下来只要撑到<strong>第 {CHAPTER.totalTurns} 回合结束</strong>，清誉与圣宠都不降到 0，即可通过第一关。
+          </p>
         </StoryFold>
         <div className={styles.modalActions}>
           {/* Takes focus so Space closes the notice instead of re-pressing 结束回合 underneath. */}

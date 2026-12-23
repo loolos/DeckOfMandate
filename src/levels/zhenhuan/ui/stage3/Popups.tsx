@@ -104,12 +104,14 @@ export function PopupBody({ state, id }: { state: Z3State; id: PopupId }) {
       return (
         <>
           <p>{POPUP_TEXT.opening}</p>
-          <p>{tail}</p>
-          <p>{POPUP_TEXT.meizhuang}</p>
-          {returned ? <p>{returned}</p> : null}
-          {POPUP_TEXT.people.map((p) => (
-            <p key={p.name}>{p.text}</p>
-          ))}
+          <StoryFold label="展开处境与六宫人物">
+            <p>{tail}</p>
+            <p>{POPUP_TEXT.meizhuang}</p>
+            {returned ? <p>{returned}</p> : null}
+            {POPUP_TEXT.people.map((p) => (
+              <p key={p.name}>{p.text}</p>
+            ))}
+          </StoryFold>
           {POPUP_TEXT.openingRules.map((l) => (
             <p key={l} className={styles.muted}>
               {l}
@@ -122,14 +124,16 @@ export function PopupBody({ state, id }: { state: Z3State; id: PopupId }) {
       return (
         <>
           <p>{POPUP_TEXT.huanghou}</p>
-          <p>{POPUP_TEXT.huanghouIntro}</p>
-          <ul>
-            {POPUP_TEXT.huanghouPeople.map((p) => (
-              <li key={p.name}>
-                <strong>{p.name}</strong>：{p.text}
-              </li>
-            ))}
-          </ul>
+          <StoryFold label="展开皇后事件介绍">
+            <p>{POPUP_TEXT.huanghouIntro}</p>
+            <ul>
+              {POPUP_TEXT.huanghouPeople.map((p) => (
+                <li key={p.name}>
+                  <strong>{p.name}</strong>：{p.text}
+                </li>
+              ))}
+            </ul>
+          </StoryFold>
           {POPUP_TEXT.huanghouRules.map((l) => (
             <p key={l}>{l}</p>
           ))}
@@ -189,7 +193,9 @@ export function PopupBody({ state, id }: { state: Z3State; id: PopupId }) {
           {POPUP_TEXT.wanwan.map((t) => (
             <p key={t}>{t}</p>
           ))}
-          <p>{birth}</p>
+          <StoryFold label="展开后续">
+            <p>{birth}</p>
+          </StoryFold>
         </>
       );
     }

@@ -96,3 +96,15 @@
 .skip:hover {
   color: var(--text, #e8e4dc);
 }
+
+.detailToggle {
+  display: block;
+  margin: -0.5rem 0 0.75rem auto;
+  padding: 0.15rem 0.25rem;
+  background: none;
+  border: none;
+  color: var(--zh-gold, #d9b45a);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

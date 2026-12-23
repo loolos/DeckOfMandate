@@ -5,7 +5,7 @@ import styles from "./LevelTutorialOverlay.module.css";
 
 /** Literal-text steps and labels, for campaigns whose copy is not routed through i18n (e.g. 甄嬛传, Chinese only). */
 export type TutorialOverlayCustom = {
-  steps: readonly { targetId: string; body: string }[];
+  steps: readonly { targetId: string; body: string; detail?: string }[];
   copy: { title: string; skip: string; back: string; next: string; done: string };
 };
 
@@ -15,7 +15,20 @@ type Props = {
   custom?: TutorialOverlayCustom;
 };
 
-type ResolvedStep = { targetId: string; body: string };
+type ResolvedStep = { targetId: string; body: string; detail?: string };
+
+/** Optional longer explanation behind a toggle; remounted per step so it starts collapsed. */
+function StepDetail({ detail }: { detail: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      {open ? <p className={styles.body}>{detail}</p> : null}
+      <button type="button" className={styles.detailToggle} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {open ? "收起 ▴" : "详情 ▾"}
+      </button>
+    </>
+  );
+}
 
 const PADDING = 6;
 
@@ -136,6 +149,7 @@ export function LevelTutorialOverlay({ open, onDismiss, custom }: Props) {
         <p className={styles.body} aria-live="polite">
           {step.body}
         </p>
+        {step.detail ? <StepDetail key={stepIndex} detail={step.detail} /> : null}
         <div className={styles.actions}>
           <button type="button" className={styles.skip} onClick={onDismiss}>
             {label("skip")}
