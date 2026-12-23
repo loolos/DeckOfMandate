@@ -78,7 +78,7 @@ import {
   stripPregnancyText,
 } from "../logic/stage2Engine";
 import { cardArtUrl, eventArtUrl, specialArtUrl, storyArtUrl } from "./art";
-import { BriefDetail, CardArt, FoldBox, GameHeader, LogView, Pile, PileGroup, ResolvedBanner, ScrollRow, StatChip, TagChip, activateOnKey, countBy, groupStatuses, isTypingTarget, type Fold } from "./common";
+import { BriefDetail, StoryFold, CardArt, FoldBox, GameHeader, LogView, Pile, PileGroup, ResolvedBanner, ScrollRow, StatChip, TagChip, activateOnKey, countBy, groupStatuses, isTypingTarget, type Fold } from "./common";
 import { compactEffect2, expandedEffect2 } from "./effectText.stage2";
 import styles from "./zhenhuan.module.css";
 
@@ -825,12 +825,16 @@ function OutcomeModal({ state, onRestart, onMenu, onNextStage }: { state: Z2Stat
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="zh2-outcome-title">
       <div className={styles.modal}>
         <h2 id="zh2-outcome-title">{won ? (state.victory === "perfect" ? "🌟 完美结局：真相大白" : state.victory === "full" ? "🎉 大胜：华妃打入冷宫" : "🎉 险胜：华妃失势") : "🥀 功亏一篑"}</h2>
-        {won ? null : <p>{state.lossReason}。</p>}
-        {won || !state.lossStory ? null : <p>{state.lossStory}</p>}
-        {state.turn >= STAGE2.totalTurns || won ? endingLines(state).map((line) => <p key={line}>{line}</p>) : null}
-        <p className={styles.muted}>
-          最终：第 {state.turn} 回合 · {RANKS[state.rank].name} · 清誉 {state.qingyu} · 圣宠 {state.shengchong} · 罪证 {state.evidence.length}
+        <p>
+          最终：第 {state.turn} 回合 · {RANKS[state.rank].name} · 🪷 清誉 {state.qingyu} · 👑 圣宠 {state.shengchong} · 🗂️ 罪证 {state.evidence.length}
         </p>
+        {won ? null : <p>{state.lossReason}。</p>}
+        {(won || !state.lossStory) && !(state.turn >= STAGE2.totalTurns || won) ? null : (
+          <StoryFold label="回顾结局">
+            {won || !state.lossStory ? null : <p>{state.lossStory}</p>}
+            {state.turn >= STAGE2.totalTurns || won ? endingLines(state).map((line) => <p key={line}>{line}</p>) : null}
+          </StoryFold>
+        )}
         <div className={styles.modalActions}>
           <button type="button" className={styles.btn} onClick={onMenu}>
             返回主菜单
@@ -1078,8 +1082,12 @@ export function Stage2Game({ state, dispatch, runCode, showRules, onShowRules, o
       ) : null}
       {notice === "guiren" || notice === "pin" ? (
         <Notice title={`🏮 晋为${RANKS[notice].name}`} onClose={() => setNotice(null)}>
-          {notice === "guiren" ? <p>{GUIREN_PROMOTION_STORY}</p> : null}
-          <p>恭喜小主晋为{RANKS[notice].name}！只是位分越高，华妃的眼睛就盯得越紧。</p>
+          <p>晋为<strong>{RANKS[notice].name}</strong>！位分越高，华妃的眼睛就盯得越紧。</p>
+          {notice === "guiren" ? (
+            <StoryFold label="回顾剧情">
+              <p>{GUIREN_PROMOTION_STORY}</p>
+            </StoryFold>
+          ) : null}
           {LINGRONG_PROMOTION_TEXT[notice] && tier ? (
             <p>
               🎶 {LINGRONG_PROMOTION_TEXT[notice]}

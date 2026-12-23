@@ -241,7 +241,7 @@ export function ZhenhuanRoot() {
           <h1 id="zh-menu-title" className={styles.menuTitle}>
             {CAMPAIGN_TITLE}
           </h1>
-          <CompactModeToggle hint="建议手机游玩时开启" />
+          <CompactModeToggle hint="手机建议开" />
           <MusicCheckbox />
           <label className={styles.compactToggle}>
             <input
@@ -253,7 +253,6 @@ export function ZhenhuanRoot() {
               }}
             />
             <span>进入关卡时显示界面教程</span>
-            <span className={styles.menuHint}>（简单介绍各区域的用途；第一次玩默认开启）</span>
           </label>
           <button
             type="button"
@@ -290,6 +289,8 @@ export function ZhenhuanRoot() {
               <option value={2}>{STAGE2.title}</option>
               <option value={3}>{STAGE3.title}</option>
             </select>
+            <details>
+              <summary className={styles.menuHint}>关卡简介</summary>
             <p className={styles.menuHint}>
               {menuStage === 1
                 ? `${CHAPTER.title}：甄嬛初入宫门，位分低微，宫里的一切规矩、人心与风波，都要她一一去面对。`
@@ -297,6 +298,7 @@ export function ZhenhuanRoot() {
                   ? `${STAGE2.title}：甄嬛渐得圣宠，也入了宠冠六宫的华妃的眼。翊坤宫的锋芒，从此冲着她而来。`
                   : `${STAGE3.title}：华妃倒了，皇后的笑意却一日深过一日。从碎玉轩到甘露寺，再从凌云峰回到紫禁城。`}
             </p>
+            </details>
             <label className={styles.menuLabel} htmlFor="zh-seed">
               随机种子（可选）
             </label>

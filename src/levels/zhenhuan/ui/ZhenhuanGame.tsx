@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CardArt, FoldBox, GameHeader, LogView, Pile, PileGroup, ResolvedBanner, ScrollRow, StatChip, activateOnKey, countBy, groupStatuses, isTypingTarget, type Fold } from "./common";
+import { CardArt, FoldBox, GameHeader, LogView, Pile, PileGroup, ResolvedBanner, ScrollRow, StatChip, StoryFold, activateOnKey, countBy, groupStatuses, isTypingTarget, type Fold } from "./common";
 import { RunCodePanel } from "../../../components/RunCodePanel";
 import { useSmallScreen } from "../../../logic/useSmallScreen";
 import {
@@ -666,22 +666,24 @@ function OutcomeModal({
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="zh-outcome-title">
       <div className={styles.modal}>
         <h2 id="zh-outcome-title">{won ? "🎉 第一关胜利" : "🥀 功亏一篑"}</h2>
+        <p>
+          最终：第 {state.turn} 回合 · {RANKS[state.rank].name} · 🪷 清誉 {state.qingyu} · 👑 圣宠 {state.shengchong}
+        </p>
         {won ? (
-          <>
+          <StoryFold label="回顾结局">
             <p>{victoryRecap(state)}</p>
             <p>这两桩旧事，宫里人都还记着。</p>
             <p>你从答应晋为常在，在这深宫里站稳了第一步。可翊坤宫的华妃，已经注意到了你。</p>
-          </>
+          </StoryFold>
         ) : (
           <>
             <p>{state.lossReason}。</p>
-            {state.lossStory ? <p>{state.lossStory}</p> : null}
-            <p>紫禁城里一步走错，便再难回头。</p>
+            <StoryFold label="回顾结局">
+              {state.lossStory ? <p>{state.lossStory}</p> : null}
+              <p>紫禁城里一步走错，便再难回头。</p>
+            </StoryFold>
           </>
         )}
-        <p className={styles.muted}>
-          最终：第 {state.turn} 回合 · {RANKS[state.rank].name} · 清誉 {state.qingyu} · 圣宠 {state.shengchong}
-        </p>
         <div className={styles.modalActions}>
           <button type="button" className={styles.btn} onClick={onMenu}>
             返回主菜单
@@ -707,14 +709,16 @@ function PromotionModal({ state, onClose }: { state: ZhState; onClose: () => voi
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="zh-promotion-title">
       <div className={styles.modal}>
         <h2 id="zh-promotion-title">🏮 晋封成功</h2>
-        <p>{PROMOTION_STORY}</p>
-        <p>恭喜小主晋为{rank.name}！只是位分越高，盯着你的人就越多，后面还有更大的风浪。</p>
         <p>
-          接下来只要撑到<strong>第 {CHAPTER.totalTurns} 回合结束</strong>，清誉与圣宠都不降到 0，即可通过第一关。
+          晋为<strong>{rank.name}</strong>！撑到<strong>第 {CHAPTER.totalTurns} 回合结束</strong>，清誉与圣宠都不降到 0 即通关。
         </p>
         <p className={styles.muted}>
-          从下一回合起每回合抓 {rank.draw} 张、最多打 {rank.plays} 张，清誉 / 圣宠上限提高到 {rank.cap}。
+          下回合起每回合抓 {rank.draw} 张、最多打 {rank.plays} 张，清誉 / 圣宠上限 {rank.cap}。
         </p>
+        <StoryFold label="回顾剧情">
+          <p>{PROMOTION_STORY}</p>
+          <p>位分越高，盯着你的人就越多，后面还有更大的风浪。</p>
+        </StoryFold>
         <div className={styles.modalActions}>
           {/* Takes focus so Space closes the notice instead of re-pressing 结束回合 underneath. */}
           <button type="button" className={`${styles.btn} ${styles.btnPrimary}`} onClick={onClose} autoFocus>

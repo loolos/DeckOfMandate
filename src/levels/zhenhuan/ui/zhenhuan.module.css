@@ -1440,3 +1440,16 @@
 .cardGreyed {
   filter: saturate(0.55) brightness(0.9);
 }
+
+/* 结算 / 晋封弹窗：剧情折叠在一行标题后。 */
+.storyFold {
+  margin: 0.5rem 0;
+}
+
+.storyFold > summary {
+  cursor: pointer;
+  user-select: none;
+  color: var(--zh-gold);
+  font-size: 0.9em;
+  padding: 0.25rem 0;
+}

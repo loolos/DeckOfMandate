@@ -731,14 +731,24 @@ export function TagChip({ tone, onExplain, children }: { tone?: string; onExplai
  * Collapsed popups usually fit without scrolling; once expanded, the popup auto-scroll (see popupAutoScroll) is
  * already stopped by the click, so the full text simply opens in place.
  */
-export function BriefDetail({ brief, children }: { brief: string; children: ReactNode }) {
+export function BriefDetail({ brief, children }: { brief: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      {open ? children : <p>{brief}</p>}
+      {open ? children : typeof brief === "string" ? <p>{brief}</p> : brief}
       <button type="button" className={styles.briefToggle} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         {open ? "收起 ▴" : "展开详情 ▾"}
       </button>
     </>
+  );
+}
+
+/** Narrative text folded behind a one-line toggle (outcome / promotion popups): key facts stay visible above it. */
+export function StoryFold({ label = "回顾剧情", children }: { label?: string; children: ReactNode }) {
+  return (
+    <details className={styles.storyFold}>
+      <summary>{label}</summary>
+      {children}
+    </details>
   );
 }
