@@ -241,7 +241,7 @@ export function ZhenhuanRoot() {
           <h1 id="zh-menu-title" className={styles.menuTitle}>
             {CAMPAIGN_TITLE}
           </h1>
-          <CompactModeToggle title="建议手机游玩时开启" />
+          <CompactModeToggle hint="手机建议开" />
           <MusicCheckbox />
           <label className={styles.compactToggle}>
             <input
