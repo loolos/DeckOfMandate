@@ -12,6 +12,10 @@ Playable **levels** load via `src/levels/registerAll.ts`, which discovers `src/l
 
 Several files under `src/logic/` are **campaign façades**: they only re-export APIs from `src/levels/campaignLogicBundle.ts` (which merges the active campaign pack, today Sun King). Examples include `eventTags.ts`, `opponentHabsburg.ts`, `cardCost.ts`, `turnFlow.ts`, and `antiFrenchSentiment.ts`. Content-level and wire-level tests for those features generally live next to the campaign under `src/levels/sunking/logic/*.test.ts`; `src/logic/*.test.ts` keeps thin smoke tests where a stable framework import path is still useful.
 
+### UI guidelines
+
+Any UI change must follow the progressive-disclosure rules in `docs/ui-guidelines.md` (concise by default, details collapsible, no hiding of decision-critical info).
+
 ### Running the app
 
 Standard npm scripts are defined in `package.json`:
