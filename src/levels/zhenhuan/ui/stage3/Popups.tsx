@@ -15,7 +15,7 @@ import {
   dengmenOpenText,
 } from "../../data/stage3Content";
 import { type Z3State, confrontLines, endingLines3, endingStory3, hasStatus3, rankName3, tierOf3 } from "../../logic/stage3Engine";
-import { BriefDetail } from "../common";
+import { BriefDetail, StoryFold } from "../common";
 import styles from "../zhenhuan.module.css";
 import type { ReactNode } from "react";
 
@@ -332,33 +332,29 @@ export function OutcomeModal({ state, onRestart, onMenu }: { state: Z3State; onR
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-labelledby="zh3-outcome-title">
       <div className={styles.modal}>
         <h2 id="zh3-outcome-title">{won ? (state.victory === "perfect" ? `🌟 完胜：${HOMECOMING.name}` : state.victory === "narrow" ? `${HOMECOMING.emoji} 险胜：${HOMECOMING.name}` : `${HOMECOMING.emoji} 大胜：${HOMECOMING.name}`) : "🥀 功亏一篑"}</h2>
-        {won ? (
-          <>
-            {endingStory3(state).map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </>
-        ) : (
-          <>
-            <p>{state.lossReason}。</p>
-            {state.lossKind ? <p>{LOSS3_STORY[state.lossKind]}</p> : null}
-            {state.lossKind === "lenggong" ? (
-              <>
-                <ConfrontRealize state={state} />
-                {tier ? <p className={styles.muted}>{LENGGONG_LINGRONG[tier]}</p> : null}
-              </>
-            ) : null}
-          </>
-        )}
-        {won
-          ? null
-          : endingLines3(state).map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-        <p className={styles.muted}>
-          最终：第 {state.turn} 回合 · {won ? "熹妃" : rankName3(state)} · 清誉 {state.qingyu} · 身子 {state.shenzi}
+        <p>
+          最终：第 {state.turn} 回合 · {won ? "熹妃" : rankName3(state)} · 🪷 清誉 {state.qingyu} · 身子 {state.shenzi}
           {state.yihua ? ` · 疑点 ${state.yihua.doubt}` : ""}
         </p>
+        {won ? null : <p>{state.lossReason}。</p>}
+        <StoryFold label="回顾结局">
+          {won ? (
+            endingStory3(state).map((line) => <p key={line}>{line}</p>)
+          ) : (
+            <>
+              {state.lossKind ? <p>{LOSS3_STORY[state.lossKind]}</p> : null}
+              {state.lossKind === "lenggong" ? (
+                <>
+                  <ConfrontRealize state={state} />
+                  {tier ? <p className={styles.muted}>{LENGGONG_LINGRONG[tier]}</p> : null}
+                </>
+              ) : null}
+              {endingLines3(state).map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </>
+          )}
+        </StoryFold>
         <div className={styles.modalActions}>
           <button type="button" className={styles.btn} onClick={onMenu}>
             返回主菜单

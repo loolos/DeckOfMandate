@@ -9,27 +9,27 @@ const BASE: TutorialOverlayCustom = {
   steps: [
     {
       targetId: "zh-tut-header",
-      body: "顶部是关卡信息：当前回合、位分，以及每回合抓牌、出牌的数量。右侧可以随时查看规则、重新开始或返回菜单。",
+      body: "顶部：回合、位分、每回合抓打数量。右侧可看规则、重开、回菜单。",
     },
     {
       targetId: "zh-tut-stats",
-      body: "这一排是你的资源与牌堆：清誉、圣宠等数值归零会导致失败；还能看到本回合已出的牌数。悬浮或点按抽牌堆、弃牌堆与各事件牌池，可以查看里面的内容。下方一行是你身上的状态。",
+      body: "资源与牌堆：数值归零即失败。点牌堆可看内容，下一行是身上的状态。",
     },
     {
       targetId: "zh-tut-events",
-      body: "这里是本回合的事件。每张事件牌上写明了处理方式与不处理的后果，需要用手牌来应对；点按卡片可以展开细读。",
+      body: "本回合事件：用手牌应对，点卡片展开细读。",
     },
     {
       targetId: "zh-tut-hand",
-      body: "这是你的手牌。双击一张牌即可打出，每回合能打出的数量有限。卡面会提示它能处理哪些事件。",
+      body: "手牌：双击打出，每回合数量有限。",
     },
     {
       targetId: "zh-tut-endturn",
-      body: "出完牌后点这里（或按空格）结束回合。若还有提示文字，会说明此刻为何不能结束。",
+      body: "出完牌点这里（或按空格）结束回合。",
     },
     {
       targetId: "zh-tut-log",
-      body: "最下方是行动记录，按顺序写着每回合发生的事与数值变化；这里还可以复制或读取存档码，换设备接着玩。",
+      body: "行动记录与存档码，可换设备接着玩。",
     },
   ],
 };
@@ -40,7 +40,7 @@ export function zhTutorial(stage: 1 | 2 | 3): TutorialOverlayCustom {
   return {
     ...BASE,
     steps: BASE.steps.map((st) =>
-      st.targetId === "zh-tut-hand" ? { ...st, body: `${st.body}不妨现在就试试：双击打出【仪容整肃】。` } : st,
+      st.targetId === "zh-tut-hand" ? { ...st, body: `${st.body}先试试【仪容整肃】。` } : st,
     ),
   };
 }
